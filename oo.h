@@ -117,7 +117,7 @@ void desenhar_jogador(SAVE *save, int vira, int passo, int pisca,
 void desenhar_hud(int ybarra, int xbarra, int cor, SAVE *save, int jogarcelular5, int encararespelho,
                    int dormircama, int jogartodosjogos, int ler1jogar3, int ler3jogatodos, int ler3dormir, char *quests[]);
 void movimentar_jogador(int tecla, int *xf, int *yf, int *passo, int *lado, int *vira, int Xall, int Yall,int *virahoriz);
-void processar_colisoes(Cenario *objetos, int *xf, int *yf, SAVE *save);
+void processar_colisoes(Cenario *objetos, int *xf, int *yf, SAVE *save, int armarioaberto);
 void processar_interacoes(Cenario *objetos, SAVE *save, int tecla, int Xall, int Yall,
                         int *espelho, int *dormindo, int *armarioaberto, int *interagirCam, int *interagirArm,
                         int *interagirJan, int *interagirCel, int *interagirEst, int *marcar, int *jogarcelular5,

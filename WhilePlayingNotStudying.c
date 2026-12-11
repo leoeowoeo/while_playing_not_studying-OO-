@@ -212,7 +212,7 @@ int main()
                     movimentar_jogador(tecla, &xf, &yf, &passo, &lado, &vira, Xall, Yall,&virahoriz);
                     check++;
                     if (check > 100) { check = 0; passo = 0; }
-                    processar_colisoes(&objetos, &xf, &yf, &save);
+                    processar_colisoes(&objetos, &xf, &yf, &save,armarioaberto);
                     save.x = xf; save.y = yf;
                     check++;
                     if (check > 100) { check = 0; passo = 0; }

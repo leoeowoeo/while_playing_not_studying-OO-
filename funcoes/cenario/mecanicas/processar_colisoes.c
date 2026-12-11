@@ -1,11 +1,11 @@
 #include "oo.h"
-void processar_colisoes(Cenario *objetos, int *xf, int *yf, SAVE *save)
+void processar_colisoes(Cenario *objetos, int *xf, int *yf, SAVE *save, int armarioaberto)
 {   
     int Xall = objetos->rodape.x - 21;
     int Yall = objetos->rodape.y - 9;  
     int camaX = objetos->cama.x, camaY = objetos->cama.y;
     int estanteX = objetos->estante.x, estanteY = objetos->estante.y;
-    int armarioX = objetos->armario.x, armarioY = objetos->armario.y;
+    int armarioX = objetos->armario.x - 13, armarioY = objetos->armario.y - 2;
     int mesaX = objetos->mesa.x, mesaY = objetos->mesa.y;
     int lixoX = objetos->lixo.x, lixoY = objetos->lixo.y;
     
@@ -75,15 +75,50 @@ for (int i = estanteX + 13, j = estanteY +4; i>estanteX-1; i--)
 
 //Armario------- EM TESTE
 
-for (int i = armarioX-2, j = armarioY+5; j < armarioY +9; i--, j++)
-{
-    if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO");}
-    else if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+//FECHADO---------------------
+if(armarioaberto==0)
+{//porta
+    for (int i = armarioX+10, j = armarioY+7; j < armarioY+10; i--, j++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
+    //em baixo
+    for (int i = armarioX+1, j = armarioY+9; i<armarioX+8; i++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO23624624624");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
+    //em cima
+    for (int i = armarioX+2, j = armarioY+7; i<armarioX+11; i++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO23624624624");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
 }
-for (int i = armarioX-8, j = armarioY+9; i>armarioX-10; i--)
-{
-    if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO");}
-    else if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+
+
+//ABERTO-------------------------
+if(armarioaberto==1)
+{//dentro
+    for (int i = armarioX+10, j = armarioY+7; j < armarioY+10; i--, j++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
+//porta cima
+for (int i = armarioX+13, j = armarioY+1; j < armarioY+8; j++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
+    //em baixo
+
+    for (int i = armarioX+1, j = armarioY+9; i<armarioX+7; i++)
+    {
+        if (*xf == i && *yf == j && (*xf - save->x) != 0) {*xf = save->x;mvprintw(0,0,"SOU EU ENTAO23624624624");}
+        if (*xf == i && *yf == j && (*yf - save->y) != 0) *yf = save->y;
+    }
 }
 
 // Armário - lado direito (diagonal)
